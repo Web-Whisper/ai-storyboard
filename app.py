@@ -33,20 +33,19 @@ def generate_script(text):
     )
     return response.choices[0].message.content
 
-# -------------------------
-# REAL IMAGE (HuggingFace)
-# -------------------------
 def generate_real_image(prompt):
     API_URL = "https://api-inference.huggingface.co/models/stabilityai/stable-diffusion-2"
     headers = {"Authorization": f"Bearer {HF_API_KEY}"}
 
     response = requests.post(API_URL, headers=headers, json={"inputs": prompt})
 
+    print(response.status_code)  # DEBUG
+
     if response.status_code != 200:
+        st.error(f"API Error: {response.status_code}")
         return None
 
     return Image.open(BytesIO(response.content))
-
 # -------------------------
 # FALLBACK IMAGE
 # -------------------------
